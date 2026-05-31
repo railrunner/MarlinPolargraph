@@ -46,9 +46,29 @@ xy_float_t draw_area_size = { X_MAX_POS - X_MIN_POS, Y_MAX_POS - Y_MIN_POS };
 
 float polargraph_max_belt_len = HYPOT(draw_area_size.x, draw_area_size.y);
 
+#ifndef POLARGRAPH_LEFT_MOTOR_X_OFFSET_MM
+  #define POLARGRAPH_LEFT_MOTOR_X_OFFSET_MM 0.0f
+  #define POLARGRAPH_LEFT_MOTOR_Y_OFFSET_MM 0.0f
+  #define POLARGRAPH_RIGHT_MOTOR_X_OFFSET_MM 0.0f
+  #define POLARGRAPH_RIGHT_MOTOR_Y_OFFSET_MM 0.0f
+#endif
+
 void inverse_kinematics(const xyz_pos_t &raw) {
-  const float x1 = raw.x - (draw_area_min.x), x2 = (draw_area_max.x) - raw.x, y = raw.y - (draw_area_max.y);
-  delta.set(HYPOT(x1, y), HYPOT(x2, y), raw.z);
+  const float left_motor_x =
+    draw_area_min.x + POLARGRAPH_LEFT_MOTOR_X_OFFSET_MM;
+  const float left_motor_y =
+    draw_area_max.y + POLARGRAPH_LEFT_MOTOR_Y_OFFSET_MM;
+  const float right_motor_x =
+    draw_area_max.x + POLARGRAPH_RIGHT_MOTOR_X_OFFSET_MM;
+  const float right_motor_y =
+    draw_area_max.y + POLARGRAPH_RIGHT_MOTOR_Y_OFFSET_MM;
+
+  const float left_belt_length =
+    HYPOT(raw.x - left_motor_x, raw.y - left_motor_y);
+  const float right_belt_length =
+    HYPOT(raw.x - right_motor_x, raw.y - right_motor_y);
+
+  delta.set(left_belt_length, right_belt_length, raw.z);
 }
 
 #endif // POLARGRAPH

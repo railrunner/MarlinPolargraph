@@ -42,6 +42,12 @@
 #include "pins_ESPA_common.h"
 
 //
+// Pen-lift servo
+//
+#ifndef SERVO0_PIN
+  #define SERVO0_PIN                          21
+#endif
+//
 // Steppers
 //
 //#define X_CS_PIN                            21

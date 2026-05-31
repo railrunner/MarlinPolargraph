@@ -23,6 +23,10 @@
 
 #include "../../inc/MarlinConfig.h"
 
+#if ENABLED(POLARGRAPH_WIFI_SERIAL)
+  #include "../../feature/polargraph_wifi_serial.h"
+#endif
+
 #include <rom/rtc.h>
 #include <driver/adc.h>
 #include <esp_adc_cal.h>
@@ -133,6 +137,9 @@ void MarlinHAL::init_board() {
     #endif
     server.begin();
   #endif
+  #if ENABLED(POLARGRAPH_WIFI_SERIAL)
+    polargraph_wifi_serial_setup();
+  #endif
 
   // ESP32 uses a GPIO matrix that allows pins to be assigned to hardware serial ports.
   // The following code initializes hardware Serial1 and Serial2 to use user-defined pins
@@ -169,6 +176,7 @@ void MarlinHAL::idletask() {
     OTA_handle();
   #endif
   TERN_(ESP3D_WIFISUPPORT, esp3dlib.idletask());
+  TERN_(POLARGRAPH_WIFI_SERIAL, polargraph_wifi_serial_loop());
 }
 
 uint8_t MarlinHAL::get_reset_source() { return rtc_get_reset_reason(1); }

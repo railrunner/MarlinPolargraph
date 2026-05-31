@@ -1,7 +1,7 @@
 // Choose the name from boards.h that matches your setup
 
 #ifndef MOTHERBOARD
-  #define MOTHERBOARD BOARD_BTT_SKR_E3_DIP //Tab
+  #define MOTHERBOARD BOARD_MRR_ESPA
 #endif
 
 /**
@@ -12,7 +12,7 @@
  *
  * :[-1, 0, 1, 2, 3, 4, 5, 6, 7]
  */
-#define SERIAL_PORT -1
+#define SERIAL_PORT 0
 
 /**
  * Serial Port Baud Rate
@@ -32,8 +32,8 @@
  * Currently Ethernet (-2) is only supported on Teensy 4.1 boards.
  * :[-2, -1, 0, 1, 2, 3, 4, 5, 6, 7]
  */
-#define SERIAL_PORT_2 1
-#define BAUDRATE_2 250000   // :[2400, 9600, 19200, 38400, 57600, 115200, 250000, 500000, 1000000] Enable to override BAUDRATE
+//#define SERIAL_PORT_2 1
+//#define BAUDRATE_2 250000
 
 /**
  * Select a third serial port on the board to use for communication with the host.
@@ -61,9 +61,8 @@
  *          TMC5130, TMC5130_STANDALONE, TMC5160, TMC5160_STANDALONE
  * :['A4988', 'A5984', 'DRV8825', 'LV8729', 'TB6560', 'TB6600', 'TMC2100', 'TMC2130', 'TMC2130_STANDALONE', 'TMC2160', 'TMC2160_STANDALONE', 'TMC2208', 'TMC2208_STANDALONE', 'TMC2209', 'TMC2209_STANDALONE', 'TMC26X', 'TMC26X_STANDALONE', 'TMC2660', 'TMC2660_STANDALONE', 'TMC5130', 'TMC5130_STANDALONE', 'TMC5160', 'TMC5160_STANDALONE']
  */
-#define X_DRIVER_TYPE  TMC2208_STANDALONE //Tab
-#define Y_DRIVER_TYPE  TMC2208_STANDALONE //Tab
-#define Z_DRIVER_TYPE  TMC2208 //Tab
+#define X_DRIVER_TYPE  A4988
+#define Y_DRIVER_TYPE  A4988
 
 // Enable for Polargraph Kinematics
 #define POLARGRAPH
@@ -76,6 +75,25 @@
   #endif
 #endif
 
+// Real motor-axis offsets relative to the nominal upper-left / upper-right
+// draw-area corners. Positive X points right; positive Y points up.
+// Tune these values after measuring the physical machine.
+#define POLARGRAPH_LEFT_MOTOR_X_OFFSET_MM      0.0f
+#define POLARGRAPH_LEFT_MOTOR_Y_OFFSET_MM      0.0f
+#define POLARGRAPH_RIGHT_MOTOR_X_OFFSET_MM     0.0f
+#define POLARGRAPH_RIGHT_MOTOR_Y_OFFSET_MM     0.0f
+
+// Pen-lift servo. SERVO0_PIN is supplied by pins_MRR_ESPA.h.
+#ifndef NUM_SERVOS
+  #define NUM_SERVOS 1
+#endif
+
+// ESP32-hosted WiFi G-code socket.
+// Connect to the AP and open a raw TCP connection to port 23.
+#define POLARGRAPH_WIFI_SERIAL
+#define POLARGRAPH_WIFI_AP_SSID       "Polargraph"
+#define POLARGRAPH_WIFI_AP_PASSWORD   "polargraph"
+#define POLARGRAPH_WIFI_TCP_PORT      23
 //===========================================================================
 //============================== Endstop Settings ===========================
 //===========================================================================
@@ -85,13 +103,12 @@
 // Specify here all the endstop connectors that are connected to any endstop or probe.
 // Almost all printers will be using one per axis. Probes will use one or more of the
 // extra connectors. Leave undefined any used for non-endstop and non-probe purposes.
-#define USE_ZMIN_PLUG //Tab
-#define USE_ZMAX_PLUG //Tab
+// No physical endstops are installed. Do not use G28.
 
 // Mechanical endstop with COM to ground and NC to Signal uses "false" here (most common setup).
-#define X_MAX_ENDSTOP_INVERTING true // Set to true to invert the logic of the endstop. //Tab
-#define Y_MAX_ENDSTOP_INVERTING true // Set to true to invert the logic of the endstop. //Tab
-#define Z_MAX_ENDSTOP_INVERTING true // Set to true to invert the logic of the endstop. //Tab
+//#define X_MAX_ENDSTOP_INVERTING true
+//#define Y_MAX_ENDSTOP_INVERTING true
+//#define Z_MAX_ENDSTOP_INVERTING true
 
 //=============================================================================
 //============================== Movement Settings ============================
